@@ -1,6 +1,6 @@
 # ATVLoadly for Home Assistant
 
-This custom add-on packages the prebuilt `atvloadly` `v0.4.10` Linux
+This custom add-on packages the prebuilt `atvloadly` `v0.7.4` Linux
 `amd64` release for Home Assistant.
 
 Repository URL:
@@ -21,6 +21,8 @@ https://github.com/Shuangbing/atvloadly-hassio-addons
 
 - `amd64` only
 - Designed for Home Assistant OS / Supervised
+- Targets tvOS 17.4+
+- Bundles PlumeSign `v2.7.1-patch.4` and verifies both release archives with SHA-256
 - Uses `host_network: true` so mDNS discovery can work
 - Default LAN port is `5533`
 - `service_port` is configurable, but must not be `58080`
@@ -28,6 +30,10 @@ https://github.com/Shuangbing/atvloadly-hassio-addons
 - Ingress rewrites the SPA's code-split asset URLs for nested paths
 - The add-on restarts `atvloadly` automatically after an unexpected exit,
   using a short exponential backoff
+- Back up the add-on data before upgrading from `0.4.10-ha4`
+- This upstream release requires a remote anisette server, configurable in the
+  ATVLoadly settings. Installation and refresh may fail temporarily if the
+  remote server is unstable
 
 ## Install as a local add-on
 

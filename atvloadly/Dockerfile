@@ -3,8 +3,11 @@ FROM ${BUILD_FROM}
 
 ENV LANG=C.UTF-8
 ENV DEBIAN_FRONTEND=noninteractive
-ENV ATVLOADLY_VERSION=v0.4.10
+ENV ATVLOADLY_VERSION=v0.7.4
+ENV ATVLOADLY_SHA256=a88c74e3e4be09820fe441a0ea55fb787698f0f1f3e30b1b84ec716ad9b19a8c
 ENV ATVLOADLY_BIN_NAME=atvloadly-linux-amd64
+ENV PLUMESIGN_VERSION=v2.7.1-patch.4
+ENV PLUMESIGN_SHA256=05a98a366cdabe476760bfc5dbb53b7eb7064752a817731fc62f46cedea16cf4
 ENV APP_HOME=/opt/atvloadly
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -39,7 +42,8 @@ RUN cd /tmp \
     && rm -f /tmp/*.deb /tmp/*.tar.gz
 
 RUN cd /tmp \
-    && wget -q https://github.com/bitxeno/PlumeImpactor/releases/download/v2.2.3-patch.5/plumesign-linux-x86_64.tar.gz \
+    && wget -q https://github.com/bitxeno/PlumeImpactor/releases/download/${PLUMESIGN_VERSION}/plumesign-linux-x86_64.tar.gz \
+    && echo "${PLUMESIGN_SHA256}  plumesign-linux-x86_64.tar.gz" | sha256sum -c - \
     && tar zxf plumesign-linux-x86_64.tar.gz \
     && install -m 0755 plumesign-linux-x86_64 /usr/bin/plumesign \
     && rm -f /tmp/*.tar.gz /tmp/plumesign-linux-x86_64
@@ -64,6 +68,7 @@ RUN cd /tmp \
 RUN mkdir -p ${APP_HOME} /data /var/lib/lockdown \
     && cd /tmp \
     && wget -q -O atvloadly.tar.gz https://github.com/bitxeno/atvloadly/releases/download/${ATVLOADLY_VERSION}/${ATVLOADLY_BIN_NAME}.tar.gz \
+    && echo "${ATVLOADLY_SHA256}  atvloadly.tar.gz" | sha256sum -c - \
     && tar zxf atvloadly.tar.gz \
     && install -m 0755 ${ATVLOADLY_BIN_NAME} /usr/bin/atvloadly \
     && rm -f /tmp/atvloadly.tar.gz /tmp/${ATVLOADLY_BIN_NAME}

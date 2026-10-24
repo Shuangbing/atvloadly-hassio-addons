@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.7.4-ha1
+
+- Update ATVLoadly from v0.4.10 to v0.7.4 (tvOS 17.4+).
+- Update PlumeSign from v2.2.3-patch.5 to v2.7.1-patch.4, matching upstream
+  and fixing the Apple account login `-80046` error.
+- Verify the ATVLoadly and PlumeSign release archives with pinned SHA-256 checksums.
+- Retain the existing Home Assistant Ingress integration, LAN port configuration,
+  persistent `/data` directory, and automatic process restart behavior.
+
+### Upgrade notes
+
+- Back up the add-on data before upgrading.
+- ATVLoadly now requires a remote anisette server. Configure it in the ATVLoadly
+  settings. Installation and refresh may fail temporarily when that server is
+  unstable.
+- Upstream release notes: https://github.com/bitxeno/atvloadly/releases/tag/v0.7.4
