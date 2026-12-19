@@ -1,0 +1,54 @@
+name: Update ATVLoadly
+
+on:
+  schedule:
+    # GitHub cron uses UTC: 15:00 UTC = 00:00 Asia/Tokyo the next day.
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-atvloadly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Test the updater
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check the latest upstream release
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_atvloadly.py
+
+      - name: Validate the changes
+        if: steps.upstream.outputs.changed == 'true'
+        run: |
+          git diff --check
+          bash -n atvloadly/rootfs/run.sh
+          sh -n atvloadly/rootfs/etc/init.d/usbmuxd
+          node --check atvloadly/rootfs/opt/ingress/ingress-shim.js
+
+      - name: Commit and push the new version
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- atvloadly/Dockerfile atvloadly/config.yaml \
+            README.md atvloadly/README.md atvloadly/CHANGELOG.md
+          git commit -m "chore: update ATVLoadly to ${UPSTREAM_VERSION}"
+          git push --no-follow-tags origin "HEAD:refs/heads/${TARGET_BRANCH}"

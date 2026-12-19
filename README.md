@@ -44,3 +44,32 @@ Then install the `ATVLoadly` add-on from the store.
   settings; installation and refresh may fail temporarily when that server is
   unstable.
 - See the [add-on changelog](atvloadly/CHANGELOG.md) for packaged dependency changes.
+
+## Automatic upstream updates
+
+The `Update ATVLoadly` GitHub Actions workflow checks the latest upstream stable
+release every day at **00:00 Asia/Tokyo** (`0 15 * * *` in UTC). It can also be
+started manually from the repository's Actions tab.
+
+When a newer version is available, it verifies both Linux amd64 release archives
+against their published SHA-256 checksums, follows the PlumeSign version in that
+ATVLoadly release's Dockerfile, and updates the add-on version (`<version>-ha1`),
+checksums, READMEs, and changelog. The bot commits and pushes directly to the default
+branch using the built-in `GITHUB_TOKEN` with `contents: write`; no extra secret is
+required. It does **not** create a GitHub Release or a Git tag.
+
+Equal/older versions produce no commit. Drafts, prereleases, missing assets,
+checksum failures, and unrecognized upstream dependency layouts do not modify
+the add-on. An error fails the workflow instead of pushing a partial update.
+Branch rules must permit the bot's direct push; the workflow never force-pushes.
+
+[GitHub may delay scheduled runs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+In a public repository, GitHub also disables scheduled workflows after 60 days
+without repository activity; re-enable the workflow in Actions if that happens.
+
+To test the updater locally without changing files:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/update_atvloadly.py --dry-run
+```
