@@ -11,8 +11,8 @@ OS / Home Assistant Supervised.
 
 ## Highlights
 
-- Uses the prebuilt upstream release binary `v0.9.2` for `linux/amd64`
-- Bundles PlumeSign `v2.7.1-patch.19`, matching the upstream release
+- Uses the prebuilt upstream release binary `v0.9.3` for `linux/amd64`
+- Bundles PlumeSign `v2.7.1-patch.20`, matching the upstream release
 - Runs on `host_network` so Bonjour / mDNS discovery can work properly
 - Exposes ATVLoadly on the LAN, default port `5533`
 - Keeps Home Assistant sidebar access through Ingress
@@ -34,7 +34,7 @@ Then install the `ATVLoadly` add-on from the store.
 
 - Upstream project: [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly)
 - Upstream release used by this add-on:
-  [v0.9.2](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.2)
+  [v0.9.3](https://github.com/bitxeno/atvloadly/releases/tag/v0.9.3)
 
 ## Upgrade notes
 

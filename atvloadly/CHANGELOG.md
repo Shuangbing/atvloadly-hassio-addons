@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3-ha1
+
+- Update ATVLoadly from v0.9.2 to v0.9.3.
+- Bundle PlumeSign `v2.7.1-patch.20`, matching the upstream Dockerfile.
+- Verify both Linux amd64 release archives against published SHA-256 checksums.
+- Upstream release notes: https://github.com/bitxeno/atvloadly/releases/tag/v0.9.3
+
 ## 0.9.2-ha1
 
 - Update ATVLoadly from v0.7.4 to v0.9.2.
